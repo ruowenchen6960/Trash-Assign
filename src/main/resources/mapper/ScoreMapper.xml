@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.mapper.ScoreMapper">
+    <select id="getScoresByStudentNo" parameterType="string" resultType="com.entity.Score">
+        SELECT id, student_no as studentNo, course_code as courseCode, score, grade_point as gradePoint
+        FROM score WHERE student_no = #{studentNo}
+    </select>
+
+    <update id="updateGradePoint">
+        UPDATE score SET grade_point = #{gradePoint} WHERE id = #{id}
+    </update>
+
+    <select id="getScoreDetailsWithCourse" parameterType="string" resultType="com.entity.ScoreVO">
+        SELECT c.course_code as courseCode, c.course_name as courseName, c.credit, c.course_type as courseType,
+        s.score, s.grade_point as gradePoint
+        FROM score s
+        JOIN course c ON s.course_code = c.course_code
+        WHERE s.student_no = #{studentNo}
+    </select>
+</mapper>
